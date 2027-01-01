@@ -8,6 +8,14 @@
     "description": "Interactive subtitles in Jellyfin Web and Jellyfin Desktop for Linux. Includes translation, a second subtitle line, transcripts, vocabulary and flashcards with media. Requires Jellyfin Server 12.4.0 with the bundled Web client enabled.",
     "versions": [
       {
+        "version": "0.3.3.0",
+        "changelog": "Smooths the scrolling subtitle progress bar in Jellyfin Desktop between native player position updates. The bar follows playback speed and stops on pause. Subtitle timing, Direct Play and the Web playback clock are unchanged.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/dsferreira54/easysubs-native-jellyfin/releases/download/v0.3.3/EasySubs_0.3.3.0.zip",
+        "checksum": "19581ea9451bfd0594cbcb199e4ac714",
+        "timestamp": "2027-01-01T18:28:49Z"
+      },
+      {
         "version": "0.3.2.0",
         "changelog": "Fixes the “Different Jellyfin server” error during word lookup and sentence translation. EasySubs now uses the authenticated Jellyfin API address for service and subtitle requests, even when the Web interface has a different origin.",
         "targetAbi": "12.4.0.0",
