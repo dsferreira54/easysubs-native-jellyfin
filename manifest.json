@@ -1,0 +1,20 @@
+[
+  {
+    "name": "EasySubs",
+    "guid": "7f72015c-39a7-4714-82fa-4c17cf9c2321",
+    "owner": "dsferreira54",
+    "category": "Subtitles",
+    "overview": "Interactive subtitles for language learning in Jellyfin.",
+    "description": "Interactive subtitles in Jellyfin Web and Jellyfin Desktop for Linux. Includes translation, a second subtitle line, transcripts, vocabulary and flashcards with media. Requires Jellyfin Server 12.4.0 with the bundled Web client enabled.",
+    "versions": [
+      {
+        "version": "0.3.1.0",
+        "changelog": "Interactive subtitles in Jellyfin Web and Jellyfin Desktop for Linux. Includes translation, a second subtitle line, transcripts, vocabulary and flashcards with media. Requires Jellyfin Server 12.4.0 with the bundled Web client enabled.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/dsferreira54/easysubs-native-jellyfin/releases/download/v0.3.1/EasySubs_0.3.1.0.zip",
+        "checksum": "dc3341b118c8e3b74be5b1b076a8108f",
+        "timestamp": "2027-01-01T17:40:16Z"
+      }
+    ]
+  }
+]
