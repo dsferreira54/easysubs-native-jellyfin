@@ -1,29 +1,30 @@
 # EasySubs for Jellyfin — Custom
 
-This is the `custom/main` branch for additional settings and changes to the EasySubs experience. It starts with the same plugin code as [the standard port](https://github.com/dsferreira54/easysubs-native-jellyfin/tree/main).
-
-> **Installing Custom**
->
-> The catalog and release links below install the standard edition. To try Custom, check out `custom/main` and [build from source](#install-from-source). Both branches currently use the same plugin ID. Use a separate test server to keep your standard installation intact.
-
 Learn languages while watching your Jellyfin library. Hover over a word to look it up, click a subtitle to translate the whole line, or follow the bilingual transcript. This independent port of [EasySubs 4.0](https://github.com/Nitrino/easysubs/tree/41f90199d2ffa76488fc05dc45f2b45c3dec71d9) runs in the interface served by **Jellyfin Server 12.4.0**. It requires no browser extension, MPV Shim, distribution edits or Jellyfin rebuild.
 
-**Version 0.3.3** smooths the subtitle progress bar on Jellyfin Desktop between native player position updates. Subtitle timing and Web playback are unchanged. After upgrading, restart Jellyfin Server and reopen the client. See the [Desktop progress bar measurements](docs/validation.md#desktop-progress-bar).
+**Custom 0.3.3.1** builds on [the standard port](https://github.com/dsferreira54/easysubs-native-jellyfin/tree/main) with the same native playback and [smooth progress bar](docs/validation.md#desktop-progress-bar). The Custom edition has its own [catalog](custom-manifest.json) and release tags.
 
-Version 0.3.1 was tested with the official Jellyfin Desktop Flatpak on Linux using libmpv and with Jellyfin Web 12.4.0 in Chrome. MP4 and MKV fixtures retained Direct Play in both clients. See the [Desktop results](docs/validation.md#official-jellyfin-desktop-on-linux).
+## Custom controls
+
+- **Player controls** — With EasySubs enabled, move the pointer over the header or bottom controls to reveal just that area. Keyboard focus can also reveal controls. Touch-only clients keep the native behavior. Remove any earlier CSS override for this feature.
+- **Center snapping** — Drag the primary subtitles or the separate **Top of the player** line within 12 pixels of center. Continue horizontally beyond 22 pixels to move freely. Vertical movement stays free throughout.
+- **Text stroke** — Go to **ES → Subtitles** or **ES → Second line**. The black outline defaults to 1.5 px and 1 px respectively. Adjust either independently in 0.5 px steps, from **Off** to 5 px.
+- **Pause-only translation** — Select **ES → Second line → Show → When paused**. With **Blur while playing** off (the default), the second line disappears during playback and returns on pause. Turn it on to restore the original blurred preview. **Always** and **On hover** keep their original behavior.
 
 ![Bilingual transcript over native Jellyfin Desktop playback](docs/desktop.png)
 
 ## Install from the catalog
 
-1. In the Jellyfin Server 12.4.0 dashboard, open **Plugins → Repositories**. Add **EasySubs** with the following URL.
+Both editions use the same plugin ID. Enable only one EasySubs repository at a time so Jellyfin does not mix their updates. Keep Jellyfin's official repository enabled.
 
-   `https://raw.githubusercontent.com/dsferreira54/easysubs-native-jellyfin/main/manifest.json`
+1. Open **Dashboard → Plugins → Repositories**. If you already use the standard EasySubs catalog, disable its entry or replace its URL. Add **EasySubs Custom** with this URL if needed.
 
-2. Save, open **Plugins → Catalog**, search for **EasySubs** and install it.
-3. Restart the server, reload the client and play a video with text subtitles. Look for **ES** next to the settings gear.
+   `https://raw.githubusercontent.com/dsferreira54/easysubs-native-jellyfin/custom/main/custom-manifest.json`
 
-This is an independent catalog. If you previously installed the plugin manually, stop the server and remove the manual copy before switching to the catalog. For manual installation from the [release ZIP](https://github.com/dsferreira54/easysubs-native-jellyfin/releases/tag/v0.3.3), extract the archive into an **EasySubs** folder inside the plugins directory. The release archive has the DLL at its root.
+2. Save and open **Plugins → EasySubs → Revision History**. Select **0.3.3.1 → Install** to switch from 0.3.3.0. For a fresh install, find **EasySubs** under **Plugins → Catalog**.
+3. Restart Jellyfin Server and reopen the client. Check the installed version and look for **Text stroke** in **ES → Subtitles**. The switch retains the existing EasySubs preferences for the same client and account.
+
+This is an independent catalog. If you previously installed the plugin manually, stop the server and remove the manual copy before switching to the catalog. For manual installation from the [release ZIP](https://github.com/dsferreira54/easysubs-native-jellyfin/releases/tag/custom-v0.3.3.1), extract the archive into an **EasySubs** folder inside the plugins directory. The release archive has the DLL at its root.
 
 ## Install from source
 

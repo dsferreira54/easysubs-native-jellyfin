@@ -1,5 +1,9 @@
 # Validation and feature parity
 
+## Custom 0.3.3.1
+
+Run `node tests/web.mjs --custom` and `node tests/desktop.mjs --custom` with the isolated profiles described below. Both tests use the Lesson fixture. They change subtitle settings in the test profile. The [shared scenario](../tests/custom.mjs) checks the two OSD regions separately, disabling EasySubs, stroke widths, both drag targets, complete removal of the hidden second line, the original blur, the other reveal modes, preferences across a reload and Direct Play. [Settings tests](../client/src/models/settings/custom.test.ts) cover defaults, range limits and independence.
+
 ## Desktop progress bar
 
 The [Desktop player](https://github.com/jellyfin/jellyfin-desktop/blob/0870bdcbbb54a0cf9dc6fb1daf52cdbb6c8667ae/src/player/PlayerComponent.cpp#L564-L569) waits for at least 100 ms of media time between position reports. The progress bar now estimates motion between reports at the playback rate and gradually corrects small timing differences. Only the bar and its click coordinates use that estimate. Subtitle events and Web playback keep their original clocks.

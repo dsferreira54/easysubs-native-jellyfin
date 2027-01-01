@@ -24,7 +24,7 @@ public sealed class Plugin : BasePlugin
 
     public override string Name => "EasySubs";
     public override Guid Id => new("7f72015c-39a7-4714-82fa-4c17cf9c2321");
-    public override string Description => "Interactive subtitles and language learning for Jellyfin Web and Desktop.";
+    public override string Description => "Custom edition. Interactive subtitles and language learning for Jellyfin Web and Desktop.";
 }
 
 public sealed class Register : IPluginServiceRegistrator
