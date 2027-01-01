@@ -139,13 +139,55 @@ for (const original of [true, false]) {
     await expect(get(".es-transcript__line")).toHaveCount(5);
     await get(".es-transcript__close").click();
     await page.keyboard.press("Alt+ArrowRight");
-    await expect(get(".es-sub-item").first()).toHaveText(/We$/);
+    const word = get(".es-sub-item").first();
+    await expect(word).toHaveText(/We$/);
+    await page.keyboard.press("ArrowLeft");
+    await expect(word).toHaveText(/Hello$/);
+    await page.keyboard.press("h");
+    await expect(get(".es-secondary-notice")).toContainText("+0.25s");
+    await page.keyboard.press("g");
+    await expect(get(".es-secondary-notice")).toContainText("0s");
+    await video.evaluate((v) => {
+      v.currentTime = 1;
+      v.pause();
+    });
+    await word.hover();
+    await expect(get(".es-title.es-addable")).toBeVisible({ timeout: 30000 });
+    await snap("word", ".es-title.es-addable");
+    await get(".es-title.es-addable").click();
+    await word.click();
+    await expect(get(".es-line-text")).toContainText(/amigo/i, { timeout: 20000 });
+    await snap("phrase", ".es-line-text");
+    await move();
+    await panel("Words");
+    await expect(row("Saved words")).toContainText("1 learning");
+    await snap("saved", ".es-settings-content");
+    await tab("Second line");
+    await choose("Second line", /Same as translation/);
+    await close();
+    await expect(get(".es-sub--secondary")).toContainText(/amigo/i, { timeout: 20000 });
+    await snap("bilingual", "#es");
+    await page.keyboard.press("v");
+    await expect(get(".es-sub--secondary")).toBeHidden();
+    await page.keyboard.press("v");
+    await expect(get(".es-sub--secondary")).toBeVisible();
   } finally {
     await browser.close();
   }
 }
-for (const name of ["subs", "General", "Subtitles", "Second line", "Words", "transcript"]) {
+for (const name of [
+  "subs",
+  "General",
+  "Subtitles",
+  "Second line",
+  "Words",
+  "transcript",
+  "word",
+  "phrase",
+  "saved",
+  "bilingual",
+]) {
   const [a, b] = ["original", "port"].map((prefix) => JSON.parse(fs.readFileSync(dir + "/" + prefix + name + ".json")));
   console.log(name, a.length, b.length, a.filter((x, i) => JSON.stringify(x) === JSON.stringify(b[i])).length);
-  if (name !== "transcript") assert.deepEqual(b, a);
+  if (!["transcript", "word", "bilingual"].includes(name)) assert.deepEqual(b, a);
 }

@@ -125,3 +125,9 @@ flatpak run --nosocket=wayland --socket=x11 --filesystem="$profile" \
 2. Run `./tests/lab.sh` with the compiled ZIP. Reopen the client and run `node tests/desktop.mjs` to measure timing, switch tracks, navigate, pause, import files and test fullscreen. Use `--menus-only` to skip timing.
 3. Generate media with `./tests/spoken.sh`, index it with `python3 tests/setup.py` and run `node tests/desktop.mjs --media --whisper`. The test changes study settings in this profile and creates and removes a temporary local account.
 4. Inspect video output in the local log and compare the whole window with **General → Enabled** on and off. Send Qt shortcuts through Linux because Playwright sends events directly to Chromium. Close the test window to disable debugging. Keep profiles and raw logs private because they may contain credentials.
+
+## Catalog installation
+
+With the manual copy removed from the 12.4.0 lab server, the test added the [public manifest](https://raw.githubusercontent.com/dsferreira54/easysubs-native-jellyfin/main/manifest.json) to the existing repository list through Jellyfin’s administrative API. The package query returned EasySubs 0.3.1.0 under Subtitles. Catalog installation created `EasySubs_0.3.1.0`. After the container restarted, Jellyfin reported Active. A second public download of the [release archive](https://github.com/dsferreira54/easysubs-native-jellyfin/releases/download/v0.3.1/EasySubs_0.3.1.0.zip) returned HTTP 200. All 32 files matched the installation byte for byte.
+
+The catalog uses the four-part DLL version and MD5 checksum required by the installer. The release ZIP contains the DLL at its root. The manual build archive includes an enclosing EasySubs folder. The lab retained the catalog installation. Running the lab script again replaces it with the local build. Testing covered first installation and the [extension comparison](parity.md). An upgrade between versions remains for the next release.

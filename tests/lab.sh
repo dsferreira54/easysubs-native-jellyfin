@@ -13,9 +13,12 @@ if podman container exists "$instance"; then
 fi
 if [[ -e artifacts/EasySubs.zip || ${1:-} == --baseline ]]; then
   mkdir -p .lab/config/plugins
-  if [[ -d .lab/config/plugins/EasySubs ]]; then
-    mv .lab/config/plugins/EasySubs "$(mktemp -d .lab/previous.XXXXXX)/"
-  fi
+  # Jellyfin adds a version suffix to installations from a catalog.
+  for plugin in .lab/config/plugins/EasySubs .lab/config/plugins/EasySubs_[0-9]*; do
+    if [[ -f "$plugin/Jellyfin.Plugin.EasySubs.dll" ]]; then
+      mv "$plugin" "$(mktemp -d .lab/previous.XXXXXX)/"
+    fi
+  done
   if [[ ${1:-} != --baseline ]]; then unzip -q artifacts/EasySubs.zip -d .lab/config/plugins; fi
 fi
 if podman container exists "$instance"; then

@@ -23,3 +23,16 @@ All four tabs measured 368 × 336 in both profiles. Each run toggled and restore
 * The browser popup granting site access and tab capture has no equivalent in the native client. The [integration report](validation.md) covers audio extraction, error handling and Qt shortcuts. The comparison covers the playback interface and states described here. Third-party account combinations and frame-by-frame animation timing remain untested.
 
 To reproduce, build the upstream revision in another directory with `pnpm install --frozen-lockfile && pnpm build`. With the lab running and Playwright Chromium installed, run `node tests/parity.mjs /path/to/easysubs/dist` from this project. Screenshots and measurements go into the temporary directory printed by the test. Keep it private because it contains authenticated profiles.
+
+## Study workflow after catalog installation
+
+The second comparison returned to the first cue with ←, applied and reversed a 0.25-second delay with H and G, looked up the word, clicked its definition and translated the sentence. Words recorded one word in learning in each profile. The second line displayed the same Portuguese sentence. V hid and revealed the translation.
+
+| State | Extension | Plugin |
+|---|---|---|
+| Lookup title | ![](parity/originalword.png) | ![](parity/portword.png) |
+| Sentence | ![](parity/originalphrase.png) | ![](parity/portphrase.png) |
+| Saved word | ![](parity/originalsaved.png) | ![](parity/portsaved.png) |
+| Two lines | ![](parity/originalbilingual.png) | ![](parity/portbilingual.png) |
+
+For the isolated word “Hello”, Bergamot returned “Olá” in the extension and “buenas” in the port. The lookup title was wider in the port. Extension input included an invisible direction mark before Hello, absent from API text. The test did not isolate its effect on the model. Both profiles translated the sentence as “Olá meu amigo.” The port preserves API text for Wiktionary and flashcards. Isolated word translations can be inaccurate.
