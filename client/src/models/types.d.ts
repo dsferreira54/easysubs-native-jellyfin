@@ -17,6 +17,8 @@ export type TSub = {
   end: number;
   text: string;
   cleanedText: string;
+  // Explicit source lines for the second-line translator. Keep whole-cue lookups unchanged.
+  lines?: string[];
   items: TSubItem[];
   // When each item is said, from the subtitles themselves; absent when they don't tell
   words?: (TWordTime | null)[];

@@ -1,3 +1,4 @@
+import { translatedCue } from "@src/utils/secondaryTranslationWindow";
 import { PlayerClock } from "@root/port/player";
 import { attach, combine, createEffect } from "effector";
 
@@ -92,7 +93,7 @@ function secondaryText(secondary: TAddParams["secondary"], sub: TSub, language: 
   if (baseLanguage(source.language) !== baseLanguage(language)) return null;
   if (source.type === "track") return secondary.trackLines[sub.id] || null;
   if (source.type === "found") return secondary.foundLines[sub.id] || null;
-  return secondary.translations[sub.cleanedText] || null;
+  return translatedCue(sub, secondary.translations) || null;
 }
 
 async function lineTranslation(params: TAddParams, sub: TSub): Promise<string | undefined> {

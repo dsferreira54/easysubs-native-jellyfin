@@ -1,5 +1,9 @@
 # Validation and feature parity
 
+## Custom 0.3.3.3
+
+With the lab running, use `bash tests/multiline.sh` and `python3 tests/setup.py` to add Dialogue, then run `node tests/web.mjs --custom --multiline` and `node tests/desktop.mjs --custom --multiline`. The shared scenario reads rendered text at three playback positions, checks separate English and Portuguese tracks, switches to Bergamot for translated cues with two and three lines, and checks Direct Play. Unit tests cover styled text, CRLF and explicit breaks, old cache entries, repeated lines and splitting a cue between translation batches.
+
 ## Custom 0.3.3.2
 
 In 0.3.3.1 pressing Space on Desktop left keyboard focus on the pause button and exposed the bottom controls with the pointer over the video. The hover-only setting now applies to both OSD regions during playback and pause. The independent EasySubs progress strip keeps its own setting.

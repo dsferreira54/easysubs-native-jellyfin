@@ -1,3 +1,4 @@
+import { translatedCue } from "@src/utils/secondaryTranslationWindow";
 import { combine, createEffect, createEvent, createStore } from "effector";
 
 import { withPersist } from "@src/utils/withPersist";
@@ -100,7 +101,7 @@ export const $transcriptLines = combine(
       if (second.type === "found") return { ...line, second: foundLines[sub.id] ?? "", pending: false };
       if (second.type === "translate") {
         if (sub.cleanedText.trim() === "") return { ...line, second: "", pending: false };
-        const translation = translations[sub.cleanedText];
+        const translation = translatedCue(sub, translations);
         return { ...line, second: translation ?? "", pending: translation === undefined };
       }
       return { ...line, second: null, pending: false };

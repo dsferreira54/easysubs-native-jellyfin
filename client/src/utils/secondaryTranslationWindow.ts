@@ -17,25 +17,41 @@ type TWindowParams = {
   pendings: Record<string, boolean>;
 };
 
-// The texts of the main lines to translate next: the untranslated lines of the window from the playhead, if one of
-// the lines on screen or coming up soon needs a translation. After a seek the window starts at the new time.
-export function nextTranslationBatch({ subs, time, translations, pendings }: TWindowParams): string[] {
-  const needsTranslation = (sub: TSub) =>
-    sub.cleanedText.trim() !== "" && !(sub.cleanedText in translations) && !pendings[sub.cleanedText];
+// Keep each source line separate through batching and caching. Reassemble only
+// when every translation is available, including repeated lines in the same cue.
+export const translationLines = (sub: TSub) => sub.lines ?? [sub.cleanedText];
 
-  const comingUp = subs.some((sub) => sub.end > time && sub.start < time + LOOKAHEAD_MS && needsTranslation(sub));
-  if (!comingUp) return [];
+export function translatedCue(sub: TSub, translations: Record<string, string>) {
+  if (!sub.lines) return translations[sub.cleanedText];
+  const lines = sub.lines.map((text) => translations[text]);
+  return lines.includes(undefined) ? undefined : lines.join("\n");
+}
 
-  const texts: string[] = [];
+function missing(text: string, { translations, pendings }: Pick<TWindowParams, "translations" | "pendings">) {
+  return text.trim() !== "" && !(text in translations) && !pendings[text];
+}
+
+export function collectBatch(params: Omit<TWindowParams, "time">): string[] {
+  const texts = new Set<string>();
   let chars = 0;
-  for (const sub of subs) {
-    if (sub.end <= time || sub.start >= time + WINDOW_MS) continue;
-    if (!needsTranslation(sub) || texts.includes(sub.cleanedText)) continue;
-    if (texts.length === MAX_BATCH_LINES || (texts.length > 0 && chars + sub.cleanedText.length > MAX_BATCH_CHARS)) {
-      break;
+  for (const sub of params.subs) {
+    for (const text of translationLines(sub)) {
+      if (!missing(text, params) || texts.has(text)) continue;
+      if (texts.size === MAX_BATCH_LINES || (texts.size > 0 && chars + text.length > MAX_BATCH_CHARS))
+        return [...texts];
+      texts.add(text);
+      chars += text.length;
     }
-    texts.push(sub.cleanedText);
-    chars += sub.cleanedText.length;
   }
-  return texts;
+  return [...texts];
+}
+
+export function nextTranslationBatch(params: TWindowParams): string[] {
+  const { subs, time } = params;
+  const comingUp = subs.some(
+    (sub) =>
+      sub.end > time && sub.start < time + LOOKAHEAD_MS && translationLines(sub).some((text) => missing(text, params)),
+  );
+  if (!comingUp) return [];
+  return collectBatch({ ...params, subs: subs.filter((sub) => sub.end > time && sub.start < time + WINDOW_MS) });
 }

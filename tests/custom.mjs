@@ -23,6 +23,55 @@ export async function checkCustom({
   const bottom = get(".videoOsdBottom").first();
   const stroke = row("Text stroke");
   const blur = row("Blur while playing");
+  if (process.argv.includes("--multiline")) {
+    await open("Dialogue");
+    await cueStart();
+    await expect(word).toHaveText("Hello");
+    const main = get("#es .es-sub:not(.es-sub--secondary)").first();
+    const seek = async (ms) => {
+      await page.evaluate((ms) => {
+        if (window.api?.player) window.api.player.seekTo(ms);
+        else document.querySelector("video.htmlvideoplayer").currentTime = ms / 1000;
+      }, ms);
+    };
+    const lines = (el) => el.evaluate((node) => node.innerText.trim().split("\n"));
+    await expect.poll(() => lines(main)).toEqual(["Hello my friend.", "We walk to school."]);
+    await panel("Second line");
+    const selectPortuguese = async (source) => {
+      await row("Second line").locator(".es-select__control").click();
+      await get(".es-select__option")
+        .filter({ hasText: /Portugu/ })
+        .filter({ hasText: source })
+        .first()
+        .click();
+    };
+    await selectPortuguese(/Track/);
+    await choose("Position", /Top of the player/);
+    await choose("Show", /Always/);
+    await close();
+    await expect.poll(() => lines(second)).toEqual(["Olá, meu amigo.", "Vamos para a escola."]);
+    await seek(7000);
+    await expect.poll(() => lines(main)).toEqual(["One.", "Two.", "Three."]);
+    await expect.poll(() => lines(second)).toEqual(["Um.", "Dois.", "Três."]);
+    await seek(13000);
+    await expect.poll(() => lines(main)).toEqual(["Just one line."]);
+    console.log("SRT tracks preserved one, two and three lines");
+    await cueStart();
+    await panel("Second line");
+    await choose("Translator", /Bergamot/);
+    await selectPortuguese(/Bergamot/);
+    await close();
+    await expect(second).toContainText("Olá", { timeout: 60000 });
+    await expect.poll(() => lines(second)).toHaveLength(2);
+    await seek(7000);
+    await expect.poll(() => lines(second)).toHaveLength(3);
+    await session("Multiline translation");
+    await panel("Second line");
+    await selectPortuguese(/Track/);
+    await close();
+    await exit();
+    return;
+  }
   const start = async () => {
     await open("Lesson");
     await cueStart();

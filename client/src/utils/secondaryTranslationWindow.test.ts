@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { MAX_BATCH_CHARS, MAX_BATCH_LINES, nextTranslationBatch } from "./secondaryTranslationWindow";
+import { MAX_BATCH_CHARS, MAX_BATCH_LINES, nextTranslationBatch, translatedCue } from "./secondaryTranslationWindow";
 import { convertRawSubs } from "./convertRawSubs";
 import { playgroundSubs } from "@root/test/fixtures";
 
@@ -85,6 +85,29 @@ describe("nextTranslationBatch", () => {
     const texts = nextTranslationBatch({ subs: english, time: 5000, translations: {}, pendings: {} });
 
     expect(texts[0]).toBe(textAt(5));
-    expect(texts).toHaveLength(22);
+    expect(texts).toContain("- Right.");
+    expect(texts).toContain("- Then we should set off now.");
+    expect(texts).toContain("What if we run out of time");
+    expect(texts).toContain("at the station?");
+    expect(texts).toHaveLength(24);
+  });
+});
+
+describe("multiline translation", () => {
+  it("waits for all lines, preserves repeats and ignores old flattened translations", () => {
+    const [cue] = convertRawSubs([{ start: 0, end: 3000, text: "Hello!\r\nHow are you?\r\nHello!" }]);
+    const translations = { [cue.cleanedText]: "Old single line", "Hello!": "Olá!" };
+    expect(nextTranslationBatch({ subs: [cue], time: 0, translations, pendings: {} })).toEqual(["How are you?"]);
+    expect(translatedCue(cue, translations)).toBeUndefined();
+    expect(translatedCue(cue, { ...translations, "How are you?": "Tudo bem?" })).toBe("Olá!\nTudo bem?\nOlá!");
+  });
+
+  it("can finish a cue in a later batch", () => {
+    const lines = Array.from({ length: MAX_BATCH_LINES + 1 }, (_, i) => "Line " + i);
+    const subs = convertRawSubs([{ start: 0, end: 2000, text: lines.join("\n") }]);
+    const first = nextTranslationBatch({ subs, time: 0, translations: {}, pendings: {} });
+    expect(first).toHaveLength(MAX_BATCH_LINES);
+    const translations = Object.fromEntries(first.map((text) => [text, text]));
+    expect(nextTranslationBatch({ subs, time: 0, translations, pendings: {} })).toEqual(lines.slice(MAX_BATCH_LINES));
   });
 });

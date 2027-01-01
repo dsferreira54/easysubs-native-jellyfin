@@ -53,6 +53,24 @@ describe("convertRawSubs", () => {
     expect(sub.cleanedText).toBe("- Right. - Then we should set off now.");
   });
 
+  it("preserves explicit breaks across styles while keeping a single timed cue", () => {
+    const [cue] = convertRawSubs(captions([1, 3, "<i>First line.</i>\r\nSecond line.<br />Third."]));
+    expect(cue).toMatchObject({
+      start: 1000,
+      end: 3000,
+      lines: ["First line.", "Second line.", "Third."],
+      cleanedText: "First line. Second line. Third.",
+    });
+    expect(cue.items[0].tag).toBe("i");
+    expect(
+      cue.items
+        .map((item) => item.text)
+        .join(" ")
+        .split("\n")
+        .map((line) => line.trim()),
+    ).toEqual(cue.lines);
+  });
+
   it("strips markup from the words and the text to translate", () => {
     const [sub] = convertRawSubs(captions([50.5, 54, "<b>Next train:</b> 7:45 to the coast."]));
 

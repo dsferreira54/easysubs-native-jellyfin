@@ -1,5 +1,5 @@
 import type { TSub } from "@src/models/types";
-import { MAX_BATCH_CHARS, MAX_BATCH_LINES } from "./secondaryTranslationWindow";
+import { collectBatch } from "./secondaryTranslationWindow";
 
 // One line of the transcript sidebar: the main line and the second language's text, see src/models/transcript
 export type TTranscriptLine = {
@@ -81,14 +81,5 @@ export function transcriptBatch({ subs, from, to, translations, pendings }: TBat
   const shown = (sub: TSub) => (sub.id < from ? 2 : sub.id > to ? 1 : 0);
   const ordered = [...near].sort((a, b) => shown(a) - shown(b));
 
-  const texts: string[] = [];
-  let chars = 0;
-  for (const sub of ordered) {
-    const text = sub.cleanedText;
-    if (text.trim() === "" || text in translations || pendings[text] || texts.includes(text)) continue;
-    if (texts.length === MAX_BATCH_LINES || (texts.length > 0 && chars + text.length > MAX_BATCH_CHARS)) break;
-    texts.push(text);
-    chars += text.length;
-  }
-  return texts;
+  return collectBatch({ subs: ordered, translations, pendings });
 }

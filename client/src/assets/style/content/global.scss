@@ -144,6 +144,8 @@
   }
 
   .es-sub-item {
+    // The tokenizer keeps the source newline at the end of the preceding word.
+    white-space: pre-line;
     -webkit-text-stroke: var(--es-stroke, 0px) black;
     paint-order: stroke fill;
 

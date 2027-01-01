@@ -39,7 +39,7 @@ import {
   $ollamaUrl,
   $secondarySubsTranslator,
 } from "../settings";
-import { nextTranslationBatch } from "@src/utils/secondaryTranslationWindow";
+import { nextTranslationBatch, translationLines } from "@src/utils/secondaryTranslationWindow";
 import { currentVideoPage } from "@src/utils/videoKey";
 import { debug } from "patronum";
 
@@ -224,7 +224,7 @@ sample({
   filter: ({ source, key }, received) =>
     source.type === "translate" && source.mode === "window" && key !== null && Object.keys(received).length > 0,
   fn: ({ key, streaming, title, subs, translations }) => {
-    const texts = new Set(subs.map((sub) => sub.cleanedText));
+    const texts = new Set(subs.flatMap(translationLines));
     return {
       key: cacheKey(streaming.name, title, key),
       translations: Object.fromEntries(Object.entries(translations).filter(([text]) => texts.has(text))),

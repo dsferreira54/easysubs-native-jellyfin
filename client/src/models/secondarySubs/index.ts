@@ -1,3 +1,4 @@
+import { translatedCue } from "@src/utils/secondaryTranslationWindow";
 import { combine, createEffect, createEvent, createStore } from "effector";
 
 import type Service from "@src/streamings/service";
@@ -146,7 +147,7 @@ export const $currentSecondarySubs = combine(
       if (source.type === "track") return { text: trackLines[sub.id] ?? "", pending: trackLoading };
       if (source.type === "found") return { text: foundLines[sub.id] ?? "", pending: false };
       if (source.type === "translate") {
-        const translation = translations[sub.cleanedText];
+        const translation = translatedCue(sub, translations);
         return translation === undefined ? { text: "", pending: true } : { text: translation, pending: false };
       }
       return { text: "", pending: false };

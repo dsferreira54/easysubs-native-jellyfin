@@ -167,6 +167,7 @@ export default class Jellyfin implements Service {
         ...c,
         words: inlineTimedWords(c.text, Number(c.start), Number(c.end)) ?? undefined,
         text: c.text
+          .replace(/<br\s*\/?>/gi, "\n")
           .replace(/<\d{2}:\d{2}:\d{2}\.\d{3}>/g, "")
           .replace(/<\/?[^>]+>/g, "")
           .trim(),

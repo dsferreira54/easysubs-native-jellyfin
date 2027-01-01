@@ -1,6 +1,6 @@
 {
   "name": "easysubs-native-jellyfin",
-  "version": "0.3.3-custom.2",
+  "version": "0.3.3-custom.3",
   "description": "Jellyfin Web integration of EasySubs 4.0.0",
   "license": "MIT",
   "repository": {

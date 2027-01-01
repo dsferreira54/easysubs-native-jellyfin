@@ -6,16 +6,21 @@ import { inlineTimedWords, itemTimes } from "./wordTiming/fileWords";
 
 const cleanText = (text: string): string => {
   const tmpDiv = inertElement();
-  tmpDiv.innerHTML = text
-    .replace(/<\d+:\d+:\d+.\d+><c>/g, "")
-    .replace(/<\/c>/g, "")
-    .replace(/(\r\n|\n|\r)/gm, " ");
+  tmpDiv.innerHTML = text.replace(/<\d+:\d+:\d+.\d+><c>/g, "").replace(/<\/c>/g, "");
   return tmpDiv.textContent || "";
 };
 
 export const convertRawSubs = (rawSubs: Captions): TSub[] => {
   return rawSubs.map((sub, index) => {
-    const items: TSubItem[] = textToTaggedWords(sub.text).map(({ text, tag, color }) => {
+    const text = sub.text.replace(/<br\s*\/?>/gi, "\n");
+    const plain = cleanText(text);
+    const lines = plain.includes("\n")
+      ? plain
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean)
+      : [];
+    const items: TSubItem[] = textToTaggedWords(text).map(({ text, tag, color }) => {
       return {
         text: text,
         cleanedText: cleanWord(text),
@@ -38,7 +43,8 @@ export const convertRawSubs = (rawSubs: Captions): TSub[] => {
       start,
       end,
       text: sub.text,
-      cleanedText: cleanText(sub.text),
+      cleanedText: plain.replace(/\n/g, " "),
+      ...(lines.length > 1 && { lines }),
       items: items,
       ...(words && { words }),
     };
