@@ -1,3 +1,4 @@
+import { NativeProgressClock } from "./progress";
 import { LibraryMedia } from "./media";
 import type { Session } from "./types";
 
@@ -5,6 +6,7 @@ import type { Session } from "./types";
 // timeupdate and can lag behind the actual video by more than a quarter second.
 export class PlayerClock extends EventTarget {
   readonly media: LibraryMedia;
+  readonly progressClock?: NativeProgressClock;
   readonly element: HTMLVideoElement | null;
   private wasPaused: boolean;
   private previous = -1;
@@ -12,8 +14,9 @@ export class PlayerClock extends EventTarget {
   constructor(private session: Session) {
     super();
     this.media = new LibraryMedia(session);
-    this.element =
-      session.player.id === "mpvvideoplayer" ? null : document.querySelector<HTMLVideoElement>("video.htmlvideoplayer");
+    const native = session.player.id === "mpvvideoplayer";
+    if (native) this.progressClock = new NativeProgressClock();
+    this.element = native ? null : document.querySelector<HTMLVideoElement>("video.htmlvideoplayer");
     this.wasPaused = this.paused;
   }
 

@@ -1,5 +1,11 @@
 # Validation and feature parity
 
+## Desktop progress bar
+
+The [Desktop player](https://github.com/jellyfin/jellyfin-desktop/blob/0870bdcbbb54a0cf9dc6fb1daf52cdbb6c8667ae/src/player/PlayerComponent.cpp#L564-L569) waits for at least 100 ms of media time between position reports. The progress bar now estimates motion between reports at the playback rate and gradually corrects small timing differences. Only the bar and its click coordinates use that estimate. Subtitle events and Web playback keep their original clocks.
+
+With the [isolated Desktop profile](#repeat-the-desktop-test), enable the progress bar and run `node tests/desktop.mjs --progress`. In the lab, the first Lesson segment moved on 30 of 240 animation frames over four seconds with 0.3.2 and on 240 of 241 after the change, with no backward steps. These are DOM position changes, not decoded video frames. Playback stayed in Direct Play. The test also checks pause, a seek to two seconds and a click three seconds ahead. [Clock tests](../client/port/progress.test.ts) simulate irregular reports, stalls and speed changes.
+
 ## Version 0.3.2
 
 The [Web regression test](../tests/web.mjs) opens the lab through `127.0.0.1:18096` and changes the Jellyfin API URLs for subtitles and EasySubs services to `localhost:18096`. Both addresses reach the same server. Chromium treats them as different origins. Run it with `node tests/web.mjs --split-origin`.

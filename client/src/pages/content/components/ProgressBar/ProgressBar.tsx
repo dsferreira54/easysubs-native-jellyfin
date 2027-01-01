@@ -4,7 +4,7 @@ import { useUnit } from "effector-react";
 import { $video, moveToTimeRequested } from "@src/models/videos";
 import { $subs } from "@src/models/subs";
 import { $enabled, $progressBarEnabled } from "@src/models/settings";
-import { getCurrentVideoTime } from "@src/utils/getCurrentVideoTime";
+import { progressTime } from "@root/port/progress";
 
 const TIME_PERIOD = 30000;
 
@@ -18,7 +18,7 @@ export const ProgressBar: FC = () => {
     if (!video || !progressBarRef.current) {
       return;
     }
-    const time = getCurrentVideoTime(video);
+    const time = progressTime(video);
     const leftBorder = time - TIME_PERIOD / 2;
     const msInPx = TIME_PERIOD / progressBarRef.current.clientWidth;
     const moveTime = leftBorder + event.nativeEvent.offsetX * msInPx;
@@ -31,7 +31,7 @@ export const ProgressBar: FC = () => {
       return;
     }
 
-    const time = getCurrentVideoTime(video);
+    const time = progressTime(video);
     const leftBorder = time + TIME_PERIOD / 2;
     const rightBorder = time - TIME_PERIOD / 2;
     const msInPx = progressBarRef.current.parentElement.clientWidth / TIME_PERIOD;

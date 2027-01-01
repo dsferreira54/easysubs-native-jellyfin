@@ -198,6 +198,46 @@ async function checkDesktop(p) {
       await session("Without plugin");
       await exit();
     }
+  } else if (process.argv.includes("--progress")) {
+    await open("Lesson");
+    await cueStart();
+    await session("Progress bar");
+    const segment = get(".es-progress-bar-element").first();
+    await expect(segment).toBeVisible();
+    await play();
+    // Lesson starts with a six-second cue. Track its actual position in the DOM.
+    const stats = await segment.evaluate(async (el) => {
+      const start = performance.now();
+      const x = () => el.getBoundingClientRect().left;
+      let previous = x();
+      let frames = 0;
+      let moves = 0;
+      let backwards = 0;
+      while (performance.now() - start < 4000) {
+        await new Promise(requestAnimationFrame);
+        const current = x();
+        frames++;
+        if (current < previous) moves++;
+        if (current > previous) backwards++;
+        previous = current;
+      }
+      return { frames, moves, backwards };
+    });
+    console.log("Progress over four seconds", stats);
+    await pause();
+    const left = () => segment.evaluate((el) => el.getBoundingClientRect().left);
+    const paused = await left();
+    await wait(350);
+    assert.equal(await left(), paused);
+    await seek(2000);
+    const bar = get(".es-progress-bar-container");
+    const width = await bar.evaluate((el) => el.clientWidth);
+    assert.ok(Math.abs((0.5 - (await left()) / width) * 30000 - 2000) < 200, "Seek while paused");
+    await bar.click({ position: { x: width * 0.6, y: 6 } });
+    await expect.poll(async () => Math.abs((await state())[5] - 5000)).toBeLessThan(200);
+    await exit();
+    assert.ok(stats.moves >= stats.frames * 0.9, "Expected motion on at least 90% of animation frames");
+    assert.equal(stats.backwards, 0);
   } else if (process.argv.includes("--media")) {
     const prepareMedia = async () => {
       await cueStart();
