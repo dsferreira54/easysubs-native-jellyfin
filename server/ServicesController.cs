@@ -1,5 +1,6 @@
 using System.Net;
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Jellyfin.Plugin.EasySubs;
@@ -60,6 +61,7 @@ public sealed class ServicesController : ControllerBase
             Response.Headers.CacheControl = "private, no-store";
             Response.Headers["X-Content-Type-Options"] = "nosniff";
             Response.Headers["X-Provider-Type"] = response.Content.Headers.ContentType?.ToString() ?? "";
+            Response.Headers.AppendCommaSeparatedValues("Access-Control-Expose-Headers", "X-Provider-Type");
             Response.StatusCode = (int)response.StatusCode;
             return File(await response.Content.ReadAsByteArrayAsync(cancellationToken), "application/octet-stream");
         }

@@ -1,6 +1,14 @@
-# Version 0.3.1 validation and feature parity
+# Validation and feature parity
 
-## What was ported
+## Version 0.3.2
+
+The [Web regression test](../tests/web.mjs) opens the lab through `127.0.0.1:18096` and changes the Jellyfin API URLs for subtitles and EasySubs services to `localhost:18096`. Both addresses reach the same server. Chromium treats them as different origins. Run it with `node tests/web.mjs --split-origin`.
+
+Version 0.3.1 displayed “Different Jellyfin server” on hover. Version 0.3.2 loaded the text track, looked up the word and translated the sentence using Bergamot. The browser received the provider content type across origins. A separate online lookup of the French word “toi” returned “você” in Portuguese. Playback remained DirectPlay. The same-origin Web test also passed on both MP4 and MKV. A [unit test](../client/port/runtime.test.ts) covers a distinct HTTPS host, port and API path prefix and checks that the Jellyfin token stays out of the provider payload.
+
+Jellyfin and any reverse proxy must still allow requests from the Web client origin. Tests used the local Web lab. The Desktop measurements below are from the earlier release.
+
+## Version 0.3.1 implementation and tests
 
 Of 321 files under src in [EasySubs 4.0.0](https://github.com/Nitrino/easysubs/tree/41f90199d2ffa76488fc05dc45f2b45c3dec71d9), 285 remain byte-identical in client/src. This counts file reuse, including tests and other streaming sites excluded from the package. The following tests cover behavior.
 

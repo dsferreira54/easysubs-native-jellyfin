@@ -107,7 +107,46 @@ try {
   await get("input[type=password]:visible").first().fill(fs.readFileSync(".lab/password", "utf8"));
   await page.keyboard.press("Enter");
   await get(".card[data-id]").first().waitFor();
-  if (process.argv.includes("--playback")) {
+  if (process.argv.includes("--split-origin")) {
+    // Both addresses reach the lab, but Chromium treats them as distinct origins.
+    const apiOrigin = "http://localhost:18096";
+    await page.evaluate((apiOrigin) => {
+      const api = window.ApiClient;
+      const getUrl = api.getUrl.bind(api);
+      api.getUrl = (...args) => {
+        const url = new URL(getUrl(...args));
+        if (url.pathname === "/EasySubs/Services" || url.pathname.endsWith("/Stream.vtt"))
+          return apiOrigin + url.pathname + url.search;
+        return url.href;
+      };
+    }, apiOrigin);
+    const services = [];
+    page.on("response", (res) => {
+      const url = new URL(res.url());
+      if (url.pathname === "/EasySubs/Services" && res.request().method() === "POST")
+        services.push([url.origin, res.status(), res.headers()["access-control-expose-headers"]]);
+    });
+    await open("Lesson");
+    await video.evaluate((v) => {
+      v.pause();
+      v.currentTime = 1;
+    });
+    const word = get(".es-sub-item").first();
+    await expect(word).toHaveText("Hello");
+    await panel("General");
+    await choose("Translation service", /Bergamot/);
+    await close();
+    await word.hover();
+    await expect(get(".es-title.es-addable")).toBeVisible({ timeout: 60000 });
+    await word.click();
+    await expect(get(".es-line-text")).toContainText(/amigo/i, { timeout: 30000 });
+    assert.ok(services.length > 0 && services.every(([host]) => host === apiOrigin));
+    assert.ok(services.some(([, status, exposed]) => status === 200 && exposed?.includes("X-Provider-Type")));
+    await session("Split-origin translation");
+    await exit();
+    assert.deepEqual(errors, []);
+    console.log("PASS split-origin");
+  } else if (process.argv.includes("--playback")) {
     const { checkPlayback } = await import("./playback.mjs");
     await checkPlayback({ page, get, open, exit, session, video, panel, choose, close, move, row, drop, streams });
     assert.deepEqual(errors, []);
