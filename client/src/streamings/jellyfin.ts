@@ -156,7 +156,8 @@ export default class Jellyfin implements Service {
   private async load(track: Stream): Promise<Captions> {
     const { state, api } = this.session;
     const path = ["Videos", state.NowPlayingItem.Id, state.MediaSource.Id, "Subtitles", track.Index, "Stream.vtt"];
-    const response = await fetch(api.getUrl(path.map(encodeURIComponent).join("/")), {
+    // This is a Jellyfin request even when the API is on another HTTPS host.
+    const response = await window.fetch(api.getUrl(path.map(encodeURIComponent).join("/")), {
       headers: { Authorization: `MediaBrowser Token="${api.accessToken()}"` },
       signal: this.controller.signal,
     });

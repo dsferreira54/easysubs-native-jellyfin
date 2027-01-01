@@ -24,7 +24,7 @@ export default defineConfig({
   },
   plugins: [addHmr({ background: false, view: false })],
   test: {
-    include: ["src/**/*.test.{ts,tsx}", "scripts/**/*.test.ts"],
+    include: ["src/**/*.test.{ts,tsx}", "port/**/*.test.ts", "scripts/**/*.test.ts"],
     environment: "jsdom",
     setupFiles: ["test/setup.ts"],
     mockReset: true,

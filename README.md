@@ -8,7 +8,9 @@ This is the `custom/main` branch for additional settings and changes to the Easy
 
 Learn languages while watching your Jellyfin library. Hover over a word to look it up, click a subtitle to translate the whole line, or follow the bilingual transcript. This independent port of [EasySubs 4.0](https://github.com/Nitrino/easysubs/tree/41f90199d2ffa76488fc05dc45f2b45c3dec71d9) runs in the interface served by **Jellyfin Server 12.4.0**. It requires no browser extension, MPV Shim, distribution edits or Jellyfin rebuild.
 
-**Version 0.3.1** was tested with the official Jellyfin Desktop Flatpak on Linux using libmpv and with Jellyfin Web 12.4.0 in Chrome. MP4 and MKV fixtures retained Direct Play in both clients. See the [Desktop results](docs/validation.md#official-jellyfin-desktop-on-linux).
+**Version 0.3.2** fixes the “Different Jellyfin server” error when the Web interface and authenticated API use different addresses. After upgrading, restart the server and reload the client. The [regression test](docs/validation.md#version-032) covers word lookup and sentence translation on Jellyfin Web.
+
+Version 0.3.1 was tested with the official Jellyfin Desktop Flatpak on Linux using libmpv and with Jellyfin Web 12.4.0 in Chrome. MP4 and MKV fixtures retained Direct Play in both clients. See the [Desktop results](docs/validation.md#official-jellyfin-desktop-on-linux).
 
 ![Bilingual transcript over native Jellyfin Desktop playback](docs/desktop.png)
 
@@ -21,7 +23,7 @@ Learn languages while watching your Jellyfin library. Hover over a word to look 
 2. Save, open **Plugins → Catalog**, search for **EasySubs** and install it.
 3. Restart the server, reload the client and play a video with text subtitles. Look for **ES** next to the settings gear.
 
-This is an independent catalog. If you previously installed the plugin manually, stop the server and remove the manual copy before switching to the catalog. For manual installation from the [release ZIP](https://github.com/dsferreira54/easysubs-native-jellyfin/releases/tag/v0.3.1), extract the archive into an **EasySubs** folder inside the plugins directory. The release archive has the DLL at its root.
+This is an independent catalog. If you previously installed the plugin manually, stop the server and remove the manual copy before switching to the catalog. For manual installation from the [release ZIP](https://github.com/dsferreira54/easysubs-native-jellyfin/releases/tag/v0.3.2), extract the archive into an **EasySubs** folder inside the plugins directory. The release archive has the DLL at its root.
 
 ## Install from source
 
@@ -79,6 +81,7 @@ node --test tests/bootstrap.mjs
 node tests/web.mjs --baseline
 ./tests/lab.sh
 node tests/web.mjs --bergamot
+node tests/web.mjs --split-origin
 ./tests/extra.sh
 python3 tests/setup.py
 node tests/web.mjs --playback

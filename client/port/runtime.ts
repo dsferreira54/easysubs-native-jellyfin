@@ -104,9 +104,8 @@ export async function providerFetch(input: RequestInfo | URL, init?: RequestInit
   // Local and user-configured Ollama endpoints must originate from the client.
   if (url.pathname === "/api/tags" || (url.pathname === "/v1/chat/completions" && url.hostname !== "api.openai.com"))
     return fetch(req);
-  const target = new URL("../Services", root);
-  if (new URL(api.getUrl("EasySubs/Services")).origin !== target.origin) throw new Error("Different Jellyfin server");
-  const result = await fetch(target, {
+  // The Web UI and the authenticated Jellyfin API can have different base URLs.
+  const result = await fetch(api.getUrl("EasySubs/Services"), {
     method: "POST",
     signal: req.signal,
     headers: { "Content-Type": "application/json", Authorization: `MediaBrowser Token="${api.accessToken()}"` },
