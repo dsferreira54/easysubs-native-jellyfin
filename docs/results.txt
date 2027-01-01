@@ -1,0 +1,228 @@
+Baseline without plugin
+MP4 without plugin DirectPlay
+MKV without plugin DirectPlay
+PASS baseline
+
+Jellyfin Web with plugin and --bergamot
+Service authentication and allowlist [ 401, 400 ]
+MP4 at start DirectPlay
+Word buenas
+Sentence Olá meu amigo.
+EasySubs off DirectPlay
+Bergamot offline Caminhamos para a escola.
+After track switches, second line, transcript and seeking DirectPlay
+After SRT and WebVTT DirectPlay
+Exited cleanly
+Auto-translated MKV second line Caminhamos para a escola.
+MKV with plugin DirectPlay
+Embedded MKV We and persisted vocabulary
+Reloaded preferences and exported saved word to CSV
+PASS
+
+Version 0.2.0 before the clock fix
+Before timing DirectPlay
+Cue boundary (s), displayed minus expected (ms) [[6,74],[12,168],[18,272],[24,175],[30,272],[36,70],[42,180],[48,79],[54,175],[60,279]]
+
+Version 0.3.0, --playback --timing-only
+Before timing DirectPlay
+Cue boundary (s), displayed minus expected (ms) [[6,20],[12,45],[18,16],[24,47],[30,16],[36,18],[42,16],[48,18],[54,20],[60,20]]
+Cue boundary (s), displayed minus expected (ms) [[96,29]]
+Cue boundary (s), displayed minus expected (ms) [[24,41]]
+After 10 transitions, pause and two seeks DirectPlay
+PASS playback
+
+Version 0.3.0, --playback --menus-only
+Before timing DirectPlay
+Jellyfin CC: English/Portuguese/off and original text restored
+Web full screen and Jellyfin CC DirectPlay
+Styled renderers [ [ 'libassjs-canvas-parent', '0' ], [ 'libassjs-canvas', '1' ] ]
+External ASS DirectPlay
+No source captions, ASS + Shift-drop SSA DirectPlay
+Local files restored for their item. Player elements and classes removed on exit.
+PASS playback
+
+Jellyfin Web with --media --whisper, model download lines omitted
+Spoken before media capture DirectPlay
+media frame 401
+media speech 400
+media speech 404
+media frame 400
+media frame 200
+media speech 200
+Jellyfin media check {
+  statuses: [ 401, 400, 404, 400 ],
+  width: 640,
+  height: 360,
+  samples: 16000,
+  audible: true
+}
+media frame 403
+Media without download permission 403
+media clip 200
+AnkiConnect intercepted. Context, translation, title, JPEG and 6.25 s WAV OK
+Spoken after Anki media DirectPlay
+media speech 200
+media speech 200
+media speech 200
+Whisper AI · Whisper
+Remove
+Spoken language
+English
+12 lines so far, more as the video plays
+Transcribed up to 0:20
+Whisper transcript [
+  'Hello my friend!',
+  'We walk to school!',
+  'Look at the sky!',
+  'Today is a beautiful day!'
+]
+Spoken after Whisper DirectPlay
+PASS media
+
+Vitest
+ Test Files  62 passed (62)
+      Tests  699 passed (699)
+
+Tested package
+9c9f7f53139bb452064a9bb08f5025a3a9c4b3c662804b59d17e05327a11b299  artifacts/EasySubs.zip
+
+
+Version 0.3.1 — Jellyfin Desktop Linux and Web regression tests
+Flatpak org.jellyfin.JellyfinDesktop, commit f52bd5ac35b19d6329cde1c994bf385a628b53a4aa7dab5d2363d4324a9f4103
+JellyfinDesktop/2.1.0-pre2 (Linux; x86_64) Chrome/140.0.0.0
+/app/lib/libmpv.so.2.6.0
+VO: [libmpv] 640x360 nv12
+
+Vitest 62 files, 700 tests passed
+node --test tests/bootstrap.mjs — 4 tests passed
+Desktop with cached config and NativeShell registration — one ES button
+Desktop with current config and NativeShell registration — one ES button and one overlay
+
+node tests/desktop.mjs --baseline
+Without plugin Jellyfin Desktop Lesson DirectPlay track 0 video elements 0 mpv ms 933
+Without plugin Jellyfin Desktop Embedded DirectPlay track -1 video elements 0 mpv ms 867
+PASS desktop
+
+node tests/desktop.mjs
+Start Jellyfin Desktop Lesson DirectPlay track 0 video elements 0 mpv ms 867
+Initial playback requests [ 'PlaybackInfo', 'Playing' ]
+mpv boundary (ms), error (ms) [[6000,67],[12000,67],[18000,67],[24000,67],[30000,67],[36000,67],[42000,67],[48000,67],[54000,67],[60000,67]]
+mpv boundary (ms), error (ms) [[96000,67]]
+mpv boundary (ms), error (ms) [[24000,67]]
+After timing Jellyfin Desktop Lesson DirectPlay track 0 video elements 0 mpv ms 24067
+After CC, hover, seek and SRT Jellyfin Desktop Lesson DirectPlay track 0 video elements 0 mpv ms 1000
+After full screen, transcript and VTT Jellyfin Desktop Embedded DirectPlay track -1 video elements 0 mpv ms 1000
+PASS desktop
+
+node tests/desktop.mjs --media --whisper
+Spoken before media capture Jellyfin Desktop Spoken DirectPlay track 0 video elements 0 mpv ms 1000
+media frame 401
+media speech 400
+media speech 404
+media frame 400
+media frame 200
+media speech 200
+Jellyfin media check {
+  statuses: [ 401, 400, 404, 400 ],
+  width: 640,
+  height: 360,
+  samples: 16000,
+  audible: true
+}
+media frame 403
+Media without download permission 403
+media clip 200
+media frame 200
+AnkiConnect intercepted. Context, translation, title, JPEG and 6.25 s WAV OK
+Spoken after Anki media Jellyfin Desktop Spoken DirectPlay track 0 video elements 0 mpv ms 1000
+media speech 200
+media speech 200
+media speech 200
+Whisper AI · Whisper
+Remove
+Spoken language
+English
+12 lines so far, more as the video plays
+Transcribed up to 0:20
+Whisper transcript [
+  'Hello my friend!',
+  'We walk to school!',
+  'Look at the sky!',
+  'Today is a beautiful day!'
+]
+Spoken after Whisper Jellyfin Desktop Spoken DirectPlay track 0 video elements 0 mpv ms 1000
+PASS desktop
+
+node tests/web.mjs --bergamot
+Service authentication and allowlist [ 401, 400 ]
+MP4 at start DirectPlay
+Word buenas
+Sentence Olá meu amigo.
+EasySubs off DirectPlay
+Bergamot offline Caminhamos para a escola.
+After track switches, second line, transcript and seeking DirectPlay
+After SRT and WebVTT DirectPlay
+Exited cleanly
+Auto-translated MKV second line Caminhamos para a escola.
+MKV with plugin DirectPlay
+Embedded MKV We and persisted vocabulary
+Reloaded preferences and exported saved word to CSV
+PASS
+
+node tests/web.mjs --playback
+Before timing DirectPlay
+Cue boundary (s), displayed minus expected (ms) [[6,43],[12,37],[18,41],[24,45],[30,43],[36,15],[42,15],[48,43],[54,14],[60,13]]
+Cue boundary (s), displayed minus expected (ms) [[96,10]]
+Cue boundary (s), displayed minus expected (ms) [[24,18]]
+After 10 transitions, pause and two seeks DirectPlay
+Jellyfin CC: English/Portuguese/off and original text restored
+Web full screen and Jellyfin CC DirectPlay
+Styled renderers [ [ 'libassjs-canvas-parent', '0' ], [ 'libassjs-canvas', '1' ] ]
+External ASS DirectPlay
+No source captions, ASS + Shift-drop SSA DirectPlay
+Local files restored for their item. Player elements and classes removed on exit.
+PASS playback
+
+node tests/web.mjs --media --whisper
+Spoken before media capture DirectPlay
+media frame 401
+media speech 400
+media speech 404
+media frame 400
+media frame 200
+media speech 200
+Jellyfin media check {
+  statuses: [ 401, 400, 404, 400 ],
+  width: 640,
+  height: 360,
+  samples: 16000,
+  audible: true
+}
+media frame 403
+Media without download permission 403
+media clip 200
+AnkiConnect intercepted. Context, translation, title, JPEG and 6.25 s WAV OK
+Spoken after Anki media DirectPlay
+media speech 200
+media speech 200
+media speech 200
+Whisper AI · Whisper
+Remove
+Spoken language
+English
+12 lines so far, more as the video plays
+Transcribed up to 0:20
+Whisper transcript [
+  'Hello my friend!',
+  'We walk to school!',
+  'Look at the sky!',
+  'Today is a beautiful day!'
+]
+Spoken after Whisper DirectPlay
+PASS media
+
+Two builds with identical SHA-256 before the English notice update
+e9d3dd1e5473df273fead62c386378596933b4fdbe504b214b235dd104be1b0e  artifacts/EasySubs.zip
+
+English distribution with translated NOTICE.md, two identical builds
+820823c0781c6d64169a8a698cd6af6b8624c29e8a1778d61bbf69570202708a  artifacts/EasySubs.zip
