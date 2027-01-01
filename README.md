@@ -1,4 +1,10 @@
-# EasySubs for Jellyfin
+# EasySubs for Jellyfin — Custom
+
+This is the `custom/main` branch for additional settings and changes to the EasySubs experience. It starts with the same plugin code as [the standard port](https://github.com/dsferreira54/easysubs-native-jellyfin/tree/main).
+
+> **Installing Custom**
+>
+> The catalog and release links below install the standard edition. To try Custom, check out `custom/main` and [build from source](#install-from-source). Both branches currently use the same plugin ID. Use a separate test server to keep your standard installation intact.
 
 Learn languages while watching your Jellyfin library. Hover over a word to look it up, click a subtitle to translate the whole line, or follow the bilingual transcript. This independent port of [EasySubs 4.0](https://github.com/Nitrino/easysubs/tree/41f90199d2ffa76488fc05dc45f2b45c3dec71d9) runs in the interface served by **Jellyfin Server 12.4.0**. It requires no browser extension, MPV Shim, distribution edits or Jellyfin rebuild.
 
