@@ -1,13 +1,14 @@
-import { FC, Fragment, useRef, useState } from "react";
+import { FC, Fragment, useState } from "react";
 import { createPortal } from "react-dom";
 import { useUnit } from "effector-react";
-import Draggable from "react-draggable";
+import { SubtitleDrag } from "./SubtitleDrag";
 
 import { $currentSubs, $subsLanguage } from "@src/models/subs";
 import { $video } from "@src/models/videos";
 import { TSub, TSubItem } from "@src/models/types";
 import {
   $secondarySubsPosition,
+  $stroke,
   $subsBackground,
   $subsBackgroundOpacity,
   $subsFontSize,
@@ -47,33 +48,29 @@ export const Subs: FC<{ topContainer?: HTMLElement }> = ({ topContainer }) => {
     $currentSecondarySubs,
     $secondarySubsPosition,
   ]);
-  const draggableRef = useRef<HTMLDivElement>(null);
   const hoverPause = useHoverPause();
   if (!video) return null;
 
   return (
     <>
-      <Draggable nodeRef={draggableRef}>
-        <div
-          ref={draggableRef}
-          id="es-subs"
-          {...hoverPause}
-          style={{ fontSize: `${((video.clientWidth / 100) * subsFontSize) / 43}px` }}
-        >
-          <SecondaryNotice />
-          <DelayNotice />
-          <NextEpisodePrompt />
-          {currentSubs.length === 0 && <AiSubsProgress />}
-          {currentSubs.map((sub, index) => (
-            <Fragment key={index}>
-              {secondaryPosition === "above" && <SecondaryLine line={secondarySubs[index]} />}
-              <Sub sub={sub} />
-              {secondaryPosition === "below" && <SecondaryLine line={secondarySubs[index]} />}
-            </Fragment>
-          ))}
-          <SpokenWordCompare />
-        </div>
-      </Draggable>
+      <SubtitleDrag
+        id="es-subs"
+        {...hoverPause}
+        style={{ fontSize: `${((video.clientWidth / 100) * subsFontSize) / 43}px` }}
+      >
+        <SecondaryNotice />
+        <DelayNotice />
+        <NextEpisodePrompt />
+        {currentSubs.length === 0 && <AiSubsProgress />}
+        {currentSubs.map((sub, index) => (
+          <Fragment key={index}>
+            {secondaryPosition === "above" && <SecondaryLine line={secondarySubs[index]} />}
+            <Sub sub={sub} />
+            {secondaryPosition === "below" && <SecondaryLine line={secondarySubs[index]} />}
+          </Fragment>
+        ))}
+        <SpokenWordCompare />
+      </SubtitleDrag>
       {secondaryPosition === "top" &&
         topContainer &&
         createPortal(<SecondarySubsTop lines={secondarySubs} />, topContainer)}
@@ -82,6 +79,7 @@ export const Subs: FC<{ topContainer?: HTMLElement }> = ({ topContainer }) => {
 };
 
 const Sub: FC<{ sub: TSub }> = ({ sub }) => {
+  const stroke = useUnit($stroke);
   const [showTranslation, setShowTranslation] = useState(false);
   const [subsBackground, subsBackgroundOpacity, spokenWord, wordsState, newWordsColored, wordColoring, expressions] =
     useUnit([
@@ -116,9 +114,12 @@ const Sub: FC<{ sub: TSub }> = ({ sub }) => {
       className="es-sub"
       onClick={handleOnClick}
       onMouseLeave={() => setShowTranslation(false)}
-      style={{
-        background: `rgba(0, 0, 0, ${subsBackground ? subsBackgroundOpacity / 100 : 0})`,
-      }}
+      style={
+        {
+          "--es-stroke": `${stroke}px`,
+          background: `rgba(0, 0, 0, ${subsBackground ? subsBackgroundOpacity / 100 : 0})`,
+        } as React.CSSProperties
+      }
     >
       {sub.items.map((item, index) => (
         <SubItem

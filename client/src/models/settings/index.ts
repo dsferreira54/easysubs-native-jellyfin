@@ -166,6 +166,16 @@ export const secondarySubsColorChanged = createEvent<string>();
 export const $secondarySubsBackground = createSetting("secondarySubsBackground", true);
 export const secondarySubsBackgroundChanged = createEvent<boolean>();
 
+// Custom appearance preferences. A stroke width of zero turns the outline off.
+export const STROKE_MAX = 5;
+export const strokeChanged = createEvent<number>();
+export const secondaryStrokeChanged = createEvent<number>();
+const strokeWidth = (_: number, width: number) => Math.max(0, Math.min(STROKE_MAX, width));
+export const $stroke = createSetting("stroke", 1.5).on(strokeChanged, strokeWidth);
+export const $secondaryStroke = createSetting("secondaryStroke", 1).on(secondaryStrokeChanged, strokeWidth);
+export const blurWhilePlayingChanged = createEvent<boolean>();
+export const $blurWhilePlaying = createSetting("blurWhilePlaying", false).on(blurWhilePlayingChanged, (_, value) => value);
+
 export const $secondarySubsReveal = createSetting<TSecondaryReveal>("secondarySubsReveal", "always");
 export const secondarySubsRevealChanged = createEvent<TSecondaryReveal>();
 

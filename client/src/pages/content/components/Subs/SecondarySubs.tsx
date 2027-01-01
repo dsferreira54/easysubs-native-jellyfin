@@ -1,10 +1,12 @@
 import { FC, useEffect, useRef, useState } from "react";
 import { useUnit } from "effector-react";
-import Draggable from "react-draggable";
+import { SubtitleDrag } from "./SubtitleDrag";
 import cn from "classnames";
 
 import { $secondaryHidden, $secondaryRevealed, TSecondaryLine } from "@src/models/secondarySubs";
 import {
+  $blurWhilePlaying,
+  $secondaryStroke,
   $secondarySubsBackground,
   $secondarySubsColor,
   $secondarySubsReveal,
@@ -26,6 +28,7 @@ function useVideoPlaying() {
   useEffect(() => {
     if (!video) return;
     const update = () => setPlaying(!video.paused);
+    update();
     video.addEventListener("play", update);
     video.addEventListener("pause", update);
     return () => {
@@ -38,7 +41,7 @@ function useVideoPlaying() {
 }
 
 // The second subtitle line of one cue: plain text, no word popovers. Blurred until hover (or while the video plays)
-// when the settings say so; holding R reveals it.
+// when requested. In pause-only mode without blur, omit the entire line until playback pauses.
 export const SecondaryLine: FC<{ line: TSecondaryLine | undefined }> = ({ line }) => {
   const [hidden, revealed, reveal, color, size, background, opacity] = useUnit([
     $secondaryHidden,
@@ -50,6 +53,8 @@ export const SecondaryLine: FC<{ line: TSecondaryLine | undefined }> = ({ line }
     $subsBackgroundOpacity,
   ]);
   const playing = useVideoPlaying();
+  const [blur, stroke] = useUnit([$blurWhilePlaying, $secondaryStroke]);
+  if (playing && reveal === "paused" && !blur) return null;
 
   if (!line || hidden || (!line.text && !line.pending)) return null;
 
@@ -64,6 +69,8 @@ export const SecondaryLine: FC<{ line: TSecondaryLine | undefined }> = ({ line }
       })}
       style={{
         color,
+        WebkitTextStroke: `${stroke}px black`,
+        paintOrder: "stroke fill",
         fontSize: `${size / 100}em`,
         background: background ? `rgba(0, 0, 0, ${opacity / 100})` : "transparent",
       }}
@@ -84,29 +91,21 @@ export const SecondarySubsTop: FC<{ lines: TSecondaryLine[] }> = ({ lines }) => 
     $video,
     $subsFontSize,
   ]);
-  const draggableRef = useRef<HTMLDivElement>(null);
   const hoverPause = useHoverPause();
   const offset = offsets[streaming.name] ?? { x: 0, y: 0 };
 
   return (
-    <Draggable
-      nodeRef={draggableRef}
-      position={offset}
-      onStop={(_, data) => {
-        handleMoved({ service: streaming.name, x: data.x, y: data.y });
-      }}
+    <SubtitleDrag
+      offset={offset}
+      onDropOffset={(data) => handleMoved({ service: streaming.name, ...data })}
+      id="es-top-subs"
+      {...hoverPause}
+      style={{ fontSize: `${(((video?.clientWidth ?? 0) / 100) * subsFontSize) / 43}px` }}
     >
-      <div
-        ref={draggableRef}
-        id="es-top-subs"
-        {...hoverPause}
-        style={{ fontSize: `${(((video?.clientWidth ?? 0) / 100) * subsFontSize) / 43}px` }}
-      >
-        {lines.map((line, index) => (
-          <SecondaryLine key={index} line={line} />
-        ))}
-      </div>
-    </Draggable>
+      {lines.map((line, index) => (
+        <SecondaryLine key={index} line={line} />
+      ))}
+    </SubtitleDrag>
   );
 };
 

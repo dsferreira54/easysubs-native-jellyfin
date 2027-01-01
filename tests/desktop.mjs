@@ -198,6 +198,11 @@ async function checkDesktop(p) {
       await session("Without plugin");
       await exit();
     }
+  } else if (process.argv.includes("--custom")) {
+    const { checkCustom } = await import("./custom.mjs");
+    await checkCustom({ page: p, pause, play, cueStart, get, open, exit, session, panel, tab, choose, close, move, row });
+    assert.deepEqual(errors, []);
+    console.log("PASS custom");
   } else if (process.argv.includes("--progress")) {
     await open("Lesson");
     await cueStart();

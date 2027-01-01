@@ -10,6 +10,7 @@ import { OllamaModal } from "./OllamaModal";
 import { DictionaryService } from "./DictionaryService";
 import { AnkiContext, LearningService } from "./LearningService";
 import { SubsDelay } from "./SubsDelay";
+import { TextStroke } from "./TextStroke";
 import { SubsFontSize } from "./SubsFontSize";
 import { SubsBackground } from "./SubsBackground";
 import { SubsBackgroundOpacity } from "./SubsBackgroundOpacity";
@@ -207,6 +208,9 @@ export const SettingsContent: FC<{ onClose: () => void }> = ({ onClose }) => {
                     <SubsFontSize />
                   </div>
                   <div className="es-settings-content__item">
+                    <TextStroke />
+                  </div>
+                  <div className="es-settings-content__item">
                     <SubsBackground />
                   </div>
                   <div className="es-settings-content__item">
@@ -239,6 +243,9 @@ export const SettingsContent: FC<{ onClose: () => void }> = ({ onClose }) => {
                   </div>
                   <div className="es-settings-content__item">
                     <SecondarySubsSize />
+                  </div>
+                  <div className="es-settings-content__item">
+                    <TextStroke secondary />
                   </div>
                   <div className="es-settings-content__item">
                     <SecondarySubsColor />

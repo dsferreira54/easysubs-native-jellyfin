@@ -144,6 +144,13 @@
   }
 
   .es-sub-item {
+    -webkit-text-stroke: var(--es-stroke, 0px) black;
+    paint-order: stroke fill;
+
+    > * {
+      -webkit-text-stroke: 0;
+    }
+
     display: inline;
     position: relative;
     transition: color 120ms ease-out;
@@ -345,6 +352,13 @@
   .videoSubtitles {
     opacity: 0 !important;
     pointer-events: none !important;
+  }
+}
+
+// Keep Jellyfin's own idle timer and hit targets. Touch-only devices have no hover.
+@media (hover: hover) {
+  body.es-jellyfin.es-enabled :is(.videoOsdBottom, .osdHeader):not(:hover):not(:has(:focus-visible)) {
+    opacity: 0 !important;
   }
 }
 

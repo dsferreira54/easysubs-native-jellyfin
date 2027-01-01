@@ -4,6 +4,8 @@ import cn from "classnames";
 import { FormatOptionLabelMeta } from "react-select";
 
 import {
+  $blurWhilePlaying,
+  blurWhilePlayingChanged,
   $secondarySubs,
   $secondarySubsBackground,
   $secondarySubsColor,
@@ -312,6 +314,7 @@ const REVEAL_OPTIONS: { label: string; value: TSecondaryReveal }[] = [
 ];
 
 export const SecondarySubsReveal: FC = () => {
+  const [blur, setBlur] = useUnit([$blurWhilePlaying, blurWhilePlayingChanged]);
   const [reveal, handleChanged] = useUnit([$secondarySubsReveal, secondarySubsRevealChanged]);
   return (
     <>
@@ -322,8 +325,19 @@ export const SecondarySubsReveal: FC = () => {
           onChange={(option: (typeof REVEAL_OPTIONS)[number]) => handleChanged(option.value)}
         />
       </Row>
+      {reveal === "paused" && (
+        <Row label="Blur while playing">
+          <Toggle isEnabled={blur} onChange={setBlur} />
+        </Row>
+      )}
       <p className="es-settings-content__status">
-        <kbd className="es-kbd">V</kbd> shows or hides it, hold <kbd className="es-kbd">R</kbd> to reveal it
+        {reveal === "paused" && !blur ? (
+          <>Hidden during playback. Pause to show the second line.</>
+        ) : (
+          <>
+            <kbd className="es-kbd">V</kbd> shows or hides it, hold <kbd className="es-kbd">R</kbd> to reveal it
+          </>
+        )}
       </p>
     </>
   );

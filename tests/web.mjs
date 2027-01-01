@@ -146,6 +146,17 @@ try {
     await exit();
     assert.deepEqual(errors, []);
     console.log("PASS split-origin");
+  } else if (process.argv.includes("--custom")) {
+    const { checkCustom } = await import("./custom.mjs");
+    const pause = () => video.evaluate((v) => v.pause());
+    const play = () => video.evaluate((v) => v.play());
+    const cueStart = async () => {
+      await pause();
+      await video.evaluate((v) => (v.currentTime = 1));
+    };
+    await checkCustom({ page, pause, play, cueStart, get, open, exit, session, panel, tab, choose, close, move, row });
+    assert.deepEqual(errors, []);
+    console.log("PASS custom");
   } else if (process.argv.includes("--playback")) {
     const { checkPlayback } = await import("./playback.mjs");
     await checkPlayback({ page, get, open, exit, session, video, panel, choose, close, move, row, drop, streams });
