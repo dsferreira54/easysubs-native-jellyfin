@@ -8,6 +8,14 @@
     "description": "Custom edition. Reveal Jellyfin controls on hover, snap subtitle blocks to the horizontal center, adjust each line’s text stroke and hide the second line completely during playback with Show → When paused. Requires Jellyfin Server 12.4.0 with the bundled Web client enabled.",
     "versions": [
       {
+        "version": "0.3.3.3",
+        "changelog": "Preserve explicit subtitle line breaks, including dialogue from several speakers in a single cue. Automatic second-line translations follow the original breaks. Separate subtitle tracks retain their own formatting.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/dsferreira54/easysubs-native-jellyfin/releases/download/custom-v0.3.3.3/EasySubs-Custom_0.3.3.3.zip",
+        "checksum": "6a21a18dfd12b91c457e6184cf37be72",
+        "timestamp": "2027-01-01T19:28:23Z"
+      },
+      {
         "version": "0.3.3.2",
         "changelog": "Keep the header and playback controls hidden on pause unless the pointer is over them. Turn off General → Show controls on hover only to restore normal Jellyfin behavior for the entire player. The setting is enabled by default.",
         "targetAbi": "12.4.0.0",
