@@ -2,6 +2,8 @@ import { allSettled, fork } from "effector";
 import { expect, it } from "vitest";
 import "@src/models/init";
 import {
+  $hoverControls,
+  hoverControlsChanged,
   $stroke,
   $secondaryStroke,
   $blurWhilePlaying,
@@ -26,4 +28,11 @@ it("defaults to full hiding and allows the original blur", async () => {
   expect($blurWhilePlaying.defaultState).toBe(false);
   await allSettled(blurWhilePlayingChanged, { scope, params: true });
   expect(scope.getState($blurWhilePlaying)).toBe(true);
+});
+
+it("defaults to hover-only controls and allows restoring Jellyfin controls", async () => {
+  const scope = fork();
+  expect($hoverControls.defaultState).toBe(true);
+  await allSettled(hoverControlsChanged, { scope, params: false });
+  expect(scope.getState($hoverControls)).toBe(false);
 });

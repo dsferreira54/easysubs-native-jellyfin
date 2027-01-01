@@ -1,5 +1,11 @@
 # Validation and feature parity
 
+## Custom 0.3.3.2
+
+In 0.3.3.1 pressing Space on Desktop left keyboard focus on the pause button and exposed the bottom controls with the pointer over the video. The hover-only setting now applies to both OSD regions during playback and pause. The independent EasySubs progress strip keeps its own setting.
+
+Use the isolated lab and a pointer device. Run `node tests/desktop.mjs --custom --controls` from normal and maximized windows. For Chrome, run `node tests/web.mjs --custom --controls --headed` and repeat with `--maximized`. Each run checks Space, click-to-pause and independent hover in the starting window, fullscreen and after restoring the window. The test also disables the setting, reloads the client, checks persistence and restores hover-only mode. Fullscreen is checked through the native window API or the browser's fullscreen element. Chrome reported fullscreen without changing the viewport dimensions in the virtual display.
+
 ## Custom 0.3.3.1
 
 Run `node tests/web.mjs --custom` and `node tests/desktop.mjs --custom` with the isolated profiles described below. Both tests use the Lesson fixture. They change subtitle settings in the test profile. The [shared scenario](../tests/custom.mjs) checks the two OSD regions separately, disabling EasySubs, stroke widths, both drag targets, complete removal of the hidden second line, the original blur, the other reveal modes, preferences across a reload and Direct Play. [Settings tests](../client/src/models/settings/custom.test.ts) cover defaults, range limits and independence.

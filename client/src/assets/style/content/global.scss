@@ -357,7 +357,8 @@
 
 // Keep Jellyfin's own idle timer and hit targets. Touch-only devices have no hover.
 @media (hover: hover) {
-  body.es-jellyfin.es-enabled :is(.videoOsdBottom, .osdHeader):not(:hover):not(:has(:focus-visible)) {
+  // Space leaves :focus-visible on Jellyfin's pause button even with the pointer outside the bar.
+  body.es-jellyfin.es-enabled.es-hover-controls :is(.videoOsdBottom, .osdHeader):not(:hover) {
     opacity: 0 !important;
   }
 }

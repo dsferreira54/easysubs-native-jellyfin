@@ -30,6 +30,84 @@ export async function checkCustom({
   };
   await start();
   await session("Custom");
+  if (process.argv.includes("--controls")) {
+    const button = get(".btnPause").first();
+    const toggle = row("Show controls on hover only").locator("label");
+    const size = () => page.evaluate(() => [innerWidth, innerHeight]);
+    const away = async () => {
+      const [width, height] = await size();
+      await page.mouse.move(width / 2, height / 2, { steps: 6 });
+    };
+    const hidden = async () => {
+      await expect(bottom).toHaveCSS("opacity", "0");
+      await expect(header).toHaveCSS("opacity", "0");
+    };
+    const checkPause = async (mode) => {
+      await away();
+      await play();
+      await expect(button.locator(".play_arrow")).toHaveCount(0);
+      await hidden();
+      await page.keyboard.press("Space");
+      await expect(button.locator(".play_arrow")).toHaveCount(1);
+      await page.waitForTimeout(450);
+      await hidden();
+      await button.hover();
+      await expect(bottom).toHaveCSS("opacity", "1");
+      await expect(header).toHaveCSS("opacity", "0");
+      await away();
+      await hidden();
+      await header.locator(".videoOsd-appBar button").first().hover();
+      await expect(header).toHaveCSS("opacity", "1");
+      await expect(bottom).toHaveCSS("opacity", "0");
+      await away();
+      await play();
+      const [w, h] = await size();
+      await page.mouse.click(w / 2, h / 2);
+      await expect(button.locator(".play_arrow")).toHaveCount(1);
+      await hidden();
+      console.log(mode, w, h, "Space, click and hover passed");
+    };
+    const fullscreen = async () => {
+      await move();
+      const isFullscreen = () =>
+        page.evaluate(() =>
+          window.api?.window?.isFullScreen
+            ? new Promise((resolve) => window.api.window.isFullScreen(resolve))
+            : Boolean(document.fullscreenElement),
+        );
+      const before = await isFullscreen();
+      await get(".btnFullscreen:visible").first().click();
+      await expect.poll(isFullscreen).toBe(!before);
+      await page.waitForTimeout(450);
+    };
+    await checkPause("Window");
+    await fullscreen();
+    await checkPause("Fullscreen");
+    await fullscreen();
+    await checkPause("Restored");
+    await panel("General");
+    await toggle.click();
+    await close();
+    await move();
+    await expect(bottom).toHaveCSS("opacity", "1");
+    await expect(header).toHaveCSS("opacity", "1");
+    await exit();
+    await page.reload();
+    await get(".card[data-id],.btnPlay").first().waitFor();
+    await start();
+    await move();
+    await expect(bottom).toHaveCSS("opacity", "1");
+    await panel("General");
+    await expect(toggle.locator("input")).not.toBeChecked();
+    await toggle.click();
+    await close();
+    await away();
+    await hidden();
+    await session("Controls restored");
+    await exit();
+    return;
+  }
+
   await move();
   await expect(bottom).toHaveCSS("opacity", "0");
   await expect(header).toHaveCSS("opacity", "0");

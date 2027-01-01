@@ -40,6 +40,9 @@ export const enableToggleChangeFx = createEffect<boolean, boolean>((isEnabled) =
 export const $activeSettingsTab = createSetting("activeSettingsTab", 0, 220);
 export const activeSettingsTabChanged = createEvent<number>();
 
+export const hoverControlsChanged = createEvent<boolean>();
+export const $hoverControls = createSetting("hoverControls", true).on(hoverControlsChanged, (_, value) => value);
+
 export const $progressBarEnabled = createSetting("progressBarEnabled", true, 225);
 export const progressBarEnabledChanged = createEvent<boolean>();
 export const progressBarEnabledChangeFx = createEffect<boolean, boolean>((isEnabled) => isEnabled);
@@ -438,6 +441,7 @@ sample({
 
 const playerClasses = [
   ["es-enabled", $enabled],
+  ["es-hover-controls", $hoverControls],
   ["es-progress-bar-enabled", $progressBarEnabled],
   ["es-move-by-subs-enabled", $moveBySubsEnabled],
   ["es-netflix-on-flight", $netflixOnFlightEnabled],

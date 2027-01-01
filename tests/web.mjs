@@ -5,8 +5,13 @@ import assert from "node:assert/strict";
 
 const baseline = process.argv.includes("--baseline");
 const origin = "http://127.0.0.1:18096";
-const browser = await chromium.launch({ channel: process.env.BROWSER || "chrome" });
-const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, locale: "pt-BR" });
+const headed = process.argv.includes("--headed");
+const browser = await chromium.launch({
+  channel: process.env.BROWSER || "chrome",
+  headless: !headed,
+  args: process.argv.includes("--maximized") ? ["--start-maximized"] : [],
+});
+const page = await browser.newPage({ viewport: headed ? null : { width: 1440, height: 900 }, locale: "pt-BR" });
 page.setDefaultTimeout(10000);
 const errors = [];
 const tracks = new Set();
