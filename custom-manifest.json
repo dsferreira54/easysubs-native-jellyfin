@@ -1,0 +1,20 @@
+[
+  {
+    "name": "EasySubs",
+    "guid": "7f72015c-39a7-4714-82fa-4c17cf9c2321",
+    "owner": "dsferreira54",
+    "category": "Subtitles",
+    "overview": "EasySubs Custom for Jellyfin Web and Desktop.",
+    "description": "Custom edition. Reveal Jellyfin controls on hover, snap subtitle blocks to the horizontal center, adjust each line’s text stroke and hide the second line completely during playback with Show → When paused. Requires Jellyfin Server 12.4.0 with the bundled Web client enabled.",
+    "versions": [
+      {
+        "version": "0.3.3.1",
+        "changelog": "Custom edition. Reveal Jellyfin controls on hover, snap subtitle blocks to the horizontal center, adjust each line’s text stroke and hide the second line completely during playback with Show → When paused.",
+        "targetAbi": "12.4.0.0",
+        "sourceUrl": "https://github.com/dsferreira54/easysubs-native-jellyfin/releases/download/custom-v0.3.3.1/EasySubs-Custom_0.3.3.1.zip",
+        "checksum": "12384ea39c415a40e92f1979f0f36d3f",
+        "timestamp": "2027-01-01T18:52:54Z"
+      }
+    ]
+  }
+]
