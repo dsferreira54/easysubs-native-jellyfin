@@ -17,12 +17,13 @@ Learn languages while watching your Jellyfin library. Hover over a word to look 
 
 Both editions use the same plugin ID. Enable only one EasySubs repository at a time so Jellyfin does not mix their updates. Keep Jellyfin's official repository enabled.
 
-1. Open **Dashboard → Plugins → Repositories**. If you already use the standard EasySubs catalog, disable its entry or replace its URL. Add **EasySubs Custom** with this URL if needed.
+1. Open **Dashboard → Plugins → Repositories**. If you use the standard EasySubs catalog, click the trash icon beside its repository and confirm **Delete**. Leave the plugin installed.
+2. Click **New Repository**. Enter **EasySubs Custom** under **Repository Name** and paste this into **Repository URL**.
 
    `https://raw.githubusercontent.com/dsferreira54/easysubs-native-jellyfin/custom/main/custom-manifest.json`
 
-2. Save and open **Plugins → EasySubs → Revision History**. Select **0.3.3.1 → Install** to switch from 0.3.3.0. For a fresh install, find **EasySubs** under **Plugins → Catalog**.
-3. Restart Jellyfin Server and reopen the client. Check the installed version and look for **Text stroke** in **ES → Subtitles**. The switch retains the existing EasySubs preferences for the same client and account.
+3. Click **Add** and open **Plugins → EasySubs → Revision History**. Select **0.3.3.1 → Install** to switch from 0.3.3.0. For a fresh install, find **EasySubs** under **Plugins → Catalog**.
+4. Restart Jellyfin Server and reopen the client. Check the installed version and look for **Text stroke** in **ES → Subtitles**. The switch retains the existing EasySubs preferences for the same client and account.
 
 This is an independent catalog. If you previously installed the plugin manually, stop the server and remove the manual copy before switching to the catalog. For manual installation from the [release ZIP](https://github.com/dsferreira54/easysubs-native-jellyfin/releases/tag/custom-v0.3.3.1), extract the archive into an **EasySubs** folder inside the plugins directory. The release archive has the DLL at its root.
 
